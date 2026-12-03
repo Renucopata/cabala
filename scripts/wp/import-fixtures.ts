@@ -22,6 +22,15 @@ const getJson = async <T>(url: string): Promise<T> => {
   return res.json() as Promise<T>
 }
 
+async function download(url: string): Promise<string> {
+  if (!url.startsWith('http')) return url
+  const name = url.split('/').slice(-3).join('-') // 2026-09-10-BDO.jpg
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`${res.status} ${url}`)
+  await writeFile(`public/media/${name}`, Buffer.from(await res.arrayBuffer()))
+  return `/media/${name}`
+}
+
 function applyOverride(article: Article, o: Override | undefined): Article {
   if (!o) return article
   const body = [...article.body]
@@ -47,8 +56,12 @@ async function main() {
   const overrides: Record<string, Override> = JSON.parse(await readFile(new URL('./demo-overrides.json', import.meta.url), 'utf8').catch(() => '{}'))
   await mkdir('content/fixtures', { recursive: true })
 
+  await mkdir('public/media', { recursive: true })
   for (const [i, post] of articles.entries()) {
     const article = applyOverride(normalizeWpPost(post, sections, ISSUE, i + 1), overrides[post.slug])
+    // The WordPress server refuses hotlinked images (403 with a foreign Referer), so keep local copies.
+    article.hero.url = await download(article.hero.url)
+    for (const b of article.body) if (b._type === 'figure') (b as any).image.url = await download((b as any).image.url)
     await writeFile(`content/fixtures/${article.slug}.json`, JSON.stringify(article, null, 2) + '\n')
     console.log(`${i + 1}. ${article.slug} (${article.section.name}, ${article.body.length} blocks)`)
   }

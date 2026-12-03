@@ -18,7 +18,14 @@ describe('splitHeadline', () => {
   })
 
   it('returns an editor override as-is', () => {
-    expect(splitHeadline('Leonardo Vaca, velocidad', ['Leo', 'Vaca'])).toEqual({ lines: ['Leo', 'Vaca'], rest: null })
+    expect(splitHeadline('Leonardo Vaca', ['Leo', 'Vaca'])).toEqual({ lines: ['Leo', 'Vaca'], rest: null })
+  })
+
+  it('keeps the subtitle after the comma when the editor overrides the lines', () => {
+    expect(splitHeadline('Tomás Rincón, el General vinotinto', ['Tomás', 'Rincón'])).toEqual({
+      lines: ['Tomás', 'Rincón'],
+      rest: 'el General vinotinto',
+    })
   })
 
   it('handles a single very long word without throwing', () => {

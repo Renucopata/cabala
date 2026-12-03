@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'Anybody';
+  src: url('/fonts/anybody-var-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans-var-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans-italic-var-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --c-black: #000000;
+  --c-white: #ffffff;
+  --c-green: #0a653a;
+  --c-green-bright: #19a463; /* green readable as text on black */
+  --c-red: #e3262e;
+  --c-ink-soft: #d9d9d9; /* body text on black */
+  --c-ink-mute: #9a9a9a; /* captions, meta */
+  --c-line: #262626;
+
+  /* Accent, set per article via [data-accent] */
+  --accent: var(--c-red);
+
+  /* Type */
+  --font-display: 'Anybody', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Public Sans', system-ui, sans-serif;
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --measure: 68ch;
+
+  /* Space */
+  --gutter: clamp(16px, 5vw, 56px);
+  --space-section: clamp(56px, 10vw, 120px);
+
+  /* Motion */
+  --ease-flag: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-accent='red'] { --accent: var(--c-red); }
+[data-accent='green'] { --accent: var(--c-green-bright); }
+[data-accent='white'] { --accent: var(--c-white); }

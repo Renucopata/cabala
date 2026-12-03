@@ -19,10 +19,14 @@ function pack(words: string[], maxLen: number): string[] {
  * "Leonardo Vaca, velocidad…" → lines ["Leonardo", "Vaca"], rest "velocidad…".
  */
 export function splitHeadline(title: string, override?: string[]): SplitHeadline {
-  if (override?.length) return { lines: override, rest: null }
-
   const commaAt = title.indexOf(',')
   const head = commaAt > 0 ? title.slice(0, commaAt).trim() : title.trim()
+
+  if (override?.length) {
+    // Keep the subtitle when the editor's lines spell out the part before the comma.
+    const coversHead = override.join(' ').toLowerCase() === head.toLowerCase()
+    return { lines: override, rest: commaAt > 0 && coversHead ? title.slice(commaAt + 1).trim() || null : null }
+  }
   const headWords = head.split(/\s+/)
 
   if (commaAt > 0 && headWords.length <= MAX_LINES) {
