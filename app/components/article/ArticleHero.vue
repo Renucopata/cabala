@@ -5,35 +5,26 @@ import { splitHeadline } from '~/utils/headline'
 const props = defineProps<{ article: Article }>()
 
 const headline = computed(() => splitHeadline(props.article.title, props.article.layout.headlineLines))
-const objectPosition = computed(() => {
-  const h = props.article.hero.hotspot
-  return h ? `${h.x * 100}% ${h.y * 100}%` : '50% 22%'
-})
+const objectPosition = computed(() => props.article.hero.hotspot ?? { x: 0.5, y: 0.22 })
+const heroEl = ref<HTMLElement | null>(null)
+const titleEl = ref<HTMLElement | null>(null)
+useHeadlineMotion(heroEl, titleEl)
+
 const date = computed(() =>
   new Date(props.article.publishedAt).toLocaleDateString('es-BO', { day: 'numeric', month: 'long', year: 'numeric' }),
 )
 </script>
 
 <template>
-  <section class="hero" :class="`hero--${article.layout.hero}`">
+  <section ref="heroEl" class="hero" :class="`hero--${article.layout.hero}`">
     <div class="hero__media">
-      <slot name="image" :object-position="objectPosition">
-        <NuxtImg
-          :src="article.hero.url"
-          :alt="article.hero.alt"
-          :style="{ objectPosition }"
-          sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw"
-          format="webp"
-          preload
-          fetchpriority="high"
-        />
-      </slot>
+      <FlagImage :image="article.hero" :object-position="objectPosition" :strength="0.8" priority />
     </div>
     <FlagStripe v-if="article.layout.hero !== 'photo'" class="hero__stripe" />
 
     <div class="hero__text">
       <p class="hero__section">{{ article.section.name }}</p>
-      <h1 class="hero__title">
+      <h1 ref="titleEl" class="hero__title">
         <span class="visually-hidden">{{ article.title }}</span>
         <span
           v-for="(line, i) in headline.lines"
@@ -102,7 +93,7 @@ const date = computed(() =>
   white-space: nowrap;
   font-size: min(calc(100cqi / (var(--chars) * var(--k))), var(--max));
 }
-.line--wide { font-stretch: 150%; --k: 1.08; --max: 8.5rem; }
+.line--wide { font-stretch: var(--stretch, 150%); --k: 1.08; --max: 8.5rem; }
 .line--tall { font-stretch: 55%; --k: 0.56; --max: 10rem; color: var(--accent); line-height: 0.8; }
 
 .hero__rest {
