@@ -1,0 +1,12 @@
+.superpowers/
+node_modules/
+.nuxt/
+.output/
+.data/
+.env
+.env.*
+!.env.example
+dist/
+.vercel/
+studio/node_modules/
+studio/dist/
