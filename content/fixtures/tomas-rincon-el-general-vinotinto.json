@@ -1,0 +1,779 @@
+{
+  "slug": "tomas-rincon-el-general-vinotinto",
+  "title": "Tomás Rincón, el General vinotinto",
+  "dek": "Detrás de la firme mirada y el carácter de hierro que lo convirtieron en “El General” de la Vinotinto, se esconde una trayectoria humana fascinante repleta de…",
+  "publishedAt": "2026-10-01T01:10:36",
+  "section": {
+    "name": "ABC del fútbol",
+    "slug": "abc"
+  },
+  "issue": {
+    "number": 108,
+    "order": 1
+  },
+  "author": null,
+  "hero": {
+    "url": "https://www.revista-cabala.com/wp-content/uploads/2026/09/03-ABC.jpg",
+    "alt": "Tomás Rincón, el General vinotinto",
+    "width": 1080,
+    "height": 1440
+  },
+  "layout": {
+    "hero": "split",
+    "accent": "green",
+    "headlineLines": [
+      "Tomás",
+      "Rincón"
+    ]
+  },
+  "body": [
+    {
+      "_key": "53be29e7756c",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Detrás de la firme mirada y el carácter de hierro que lo convirtieron en “El General” de la Vinotinto, se esconde una trayectoria humana fascinante repleta de momentos inesperados. Desde batallas tácticas en el fútbol de élite europeo hasta anécdotas inolvidables marcadas por la sencillez y la hermandad con grandes leyendas mundiales, la vida de Tomás Rincón va mucho más allá de lo que dictan las canchas. La carrera del eterno capitán que supo ganarse el respeto del continente.",
+          "_key": "e92bb461e7a7"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "7391c1a218a8",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A. Arango",
+          "_key": "9cec24d7a192"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "f2e7bc9f8f53",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Su gran “compadre” Juan Arango ha expresado públicamente que Tomás es un ser humano excepcional. Juntos lideraron la transición dorada de la selección venezolana, dentro de la cancha eran el equilibrio absoluto, Rincón bromeaba diciendo que su trabajo era “limpiarle el terreno al maestro” para que él creara el juego.",
+          "_key": "ead64b5835b9"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "4d1af6fe3566",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "B. Brasil",
+          "_key": "97d649577a28"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "236b979e1fd5",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Su etapa con el Santos FC combinó la amargura de un descenso histórico y una rápida redención, en cuanto llegó se hizo capitán del mítico equipo brasileño y demostró su fidelidad quedándose tras el descenso, donde se coronó Campeón de la Serie B y devolvió al equipo a la máxima categoría.",
+          "_key": "dac19a0ec872"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "81f1430c9c71",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "C. Champions League",
+          "_key": "d07d3a03d006"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3ea352bd41b7",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Fue el primer venezolano en jugar en las fases de octavos, cuartos y semifinales de la competición. Con la Juventus llegó a la final en Cardiff 2016/17, donde cayó ante el Real Madrid (4-1).",
+          "_key": "598a5a823029"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "e5ccb95d4eb1",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "D. Director",
+          "_key": "20481fa6cf58"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "63f8d53c0b90",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Tras su retiro anunció su interés en desempeñarse como director deportivo, tras finalizar recientemente su formación oficial en el curso de Director Deportivo en Coverciano, Italia.",
+          "_key": "13079554ed9c"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3d1112a5da96",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "E. Europa",
+          "_key": "9319c89a0ddf"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "dd49ff875107",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Jugó 14 años ininterrumpidos en el fútbol europeo, destacando en clubes de renombre como el Hamburgo en Alemania, y en Italia con el Genoa, Torino, Sampdoria y la Juventus, donde hizo historia al convertirse en el primer venezolano en ganar un título de la Serie A.",
+          "_key": "175d9a8e5dd9"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "bf249115c048",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "F. Ferrari",
+          "_key": "bd6aa33d000e"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "9021c868c0f4",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "“Yo toda mi vida soñé con tener un Ferrari, y siempre me prometí a mí mismo que cuando firmara con un gran equipo iba a comprármelo sí o sí. Ya hasta cuando firmé con la Juventus fue cuando logré cumplir mi gran sueño” confesó Rincón en una entrevista.",
+          "_key": "d98fed217efc"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_type": "pullQuote",
+      "_key": "d04cf30e074b",
+      "text": "Yo toda mi vida soñé con tener un Ferrari, y siempre me prometí a mí mismo que cuando firmara con un gran equipo iba a comprármelo sí o sí.",
+      "attribution": "Tomás Rincón"
+    },
+    {
+      "_key": "1eceb937b542",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "G. General",
+          "_key": "679aa4ddbc47"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "2927f0246e4a",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "El apodo de “El General” nació en Alemania entre 2009 y 2014, cuando jugaba para el Hamburgo SV. Fueron los periodistas alemanes y sus propios compañeros quienes se lo pusieron por su liderazgo y disciplina táctica.",
+          "_key": "d8a17b914d5f"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "8f9af948a38f",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "H. Hielo",
+          "_key": "368fa8d1418f"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "21e80e8faefe",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "En un podcast explicó cómo su estricta rutina diaria y obsesión por la disciplina física fueron indispensables para competir al máximo nivel tras su llegada al Santos de Brasil. Las terapias con hielo fueron fundamentales para esto, Rincón solía sumergirse en hielo en el propio vestuario o apenas llegaba al hotel tras un encuentro de alta intensidad.",
+          "_key": "6a690a6610b5"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3ff009f8ba09",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I. Ismael",
+          "_key": "f0d03d79fc19"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "5b6a09489471",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Junto al conferencista Ismael Cala trabaja el proyecto “El Vuelo de la Cometa” con la meta central de recaudar fondos para apoyar y brindar herramientas de inteligencia emocional, liderazgo y psicología positiva a jóvenes vulnerables en Venezuela y Latinoamérica.",
+          "_key": "c8158b4cc2cf"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "00b655e83e3d",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "J. Juventus",
+          "_key": "398907abeb4c"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "a7b99fdf8978",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "En su paso por el club italiano compartió vestuario con estrellas mundiales de la talla de Buffon, Higuaín, Dybala, Chiellini y Dani Alves. Bajo la dirección de Allegri, conquistó un histórico doblete al ganar la Serie A y la Copa Italia, además de alcanzar el subcampeonato de la UEFA Champions League.",
+          "_key": "c56d8d4ff85b"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "101ce154e1ba",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "K.Khedira",
+          "_key": "dc1bcdf30e6a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "18ebead6e828",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sin duda uno de sus principales clubes en su carrera fue la Juve, donde compartió con grandes jugadores, específicamente en el mediocampo durante la temporada 2016-2017 coincidió con el alemán Sami Khedira, curiosamente, en el debut oficial de Rincón con el equipo italiano, entró al campo sustituyendo precisamente a Khedira.",
+          "_key": "a7fde707975c"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "06f00982ad1d",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "L. Lentes",
+          "_key": "830aaf45de07"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "693e9d26e328",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Tomás Rincón Eyewear funciona desde 2015, cuando presentó formalmente su primera colección de lentes de sol orientada a los mercados de Venezuela y el exterior. Utilizó a varios compañeros de la selección de Venezuela como modelos, entre ellos Salomón Rondón.",
+          "_key": "7ff6ea9e0824"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "c48b329df163",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "M. Maduro",
+          "_key": "95731af89b50"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "37126b7c8621",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "La postura del ex futbolista ha sido de firme oposición frente a la gestión del ex presidente Maduro, utilizó su proyección internacional para visibilizar la crisis de derechos humanos en su país, desmarcándose por completo de cualquier simpatía por el gobierno.",
+          "_key": "3213193f127b"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "4066aab676ed",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "N. Neymar",
+          "_key": "324b65844e29"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "981817ff7dba",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Tras el anuncio de su retiro el astro brasileño le dedicó un emotivo mensaje: “General, un placer hacer parte de tu carrera en el fútbol… como rival y compartir momentos como compañero de equipo. Mucha suerte en esta nueva etapa de tu vida” ambos terminaron siendo compañeros en el Santos.",
+          "_key": "3ad93c54c62a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "0b59f94ec8f3",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "O. Operaciones",
+          "_key": "675eec529b51"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3b4d1882f4a5",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Un dato sobresaliente es que en más de 20 años de carrera sólo tuvo una operación, su alta durabilidad física es casi perfecta ya que sus bajas por lesión nunca lo llevaron a un quirófano, salvo la vez que se fracturó la mandíbula tras un choque fortuito.",
+          "_key": "fd7d1d4ecc98"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "e23c27b401fc",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "P. Paolo",
+          "_key": "2873bb667578"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "041c122af8ee",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Tomás Rincón y Paolo Guerrero comparten una gran amistad, coincidieron en el Hamburgo S.V. de la Bundesliga entre 2009 y 2012. En 2018, cuando Paolo Guerrero enfrentaba una suspensión que ponía en riesgo su participación en el Mundial de Rusia, Tomás Rincón lideró una carta junto a futbolistas venezolanos pidiendo que se le permitiera jugar el torneo.",
+          "_key": "17f96376770e"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "7304b7ee7f92",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Q. Quinua",
+          "_key": "c2b44c6ecadf"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "538d27cc97fc",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "La alimentación antiinflamatoria es el pilar central de su entrenamiento invisible, para mantener la energía sin inflamar los intestinos, el futbolista consume fuentes de energía limpias y ricas en fibra como la quinua, arroz y avena.",
+          "_key": "25bf2ea2e0bc"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "c72f1ca6e401",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "R. Rodriguez",
+          "_key": "d0b87ce24a58"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "4824dba9653b",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "En junio 2017 una foto que dio la vuelta al mundo fue protagonizada por Rincón y James Rodriguez en la cancha sintética de la residencia privada de James en Medellín, donde ambos futbolistas que en ese momento militaban en gigantes europeos como la Juventus y el Real Madrid compartieron entre amigos, risas y una auténtica “caimanera” (un partido amistoso.",
+          "_key": "ea8a7edad808"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3683a85f839f",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "S. Sampdoria",
+          "_key": "b66fcfe78702"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "7c9ce73bea93",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Italia es su segundo hogar, vivió casi una década en el país europeo jugando para el Genoa, Juventus, Torino y Sampdoria. Las ciudades de Turín y Génova se convirtieron en sus destinos favoritos para vivir y recorrer en familia.",
+          "_key": "da49d037d9a7"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "ce1b598d4a7a",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "T. Tatuajes",
+          "_key": "e68479743695"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "8b2fb2193ffb",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "En estilo realista blanco y gris Rincòn ha cubierto gran parte de sus brazos y torso con tatuajes con un profundo significado familiar y espiritual. La pieza más importante es el tributo dedicado a su madre y a su abuela como sus “dos ángeles”. El resto de sus diseños se compone de detallados ángeles guardianes y destellos celestiales que reflejan su fe, combinados con las huellas y nombres de sus hijos.",
+          "_key": "3c8438e9679d"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "35494c5ce948",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "U. Unión",
+          "_key": "b357a0a005db"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "16d4eca65b2a",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "El Unión Atlético Maracaibo representó el punto de partida fundamental y la plataforma de despegue en la carrera profesional de Tomás Rincón. Fue en el club azulgrana donde el mediocampista venezolano dio sus primeros pasos profesionales entre 2006 y 2007, permitiéndole dar el salto de las categorías inferiores al fútbol de máxima exigencia en el país.",
+          "_key": "013e80420a2a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "ee67dba22e62",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "V. Vinotinto",
+          "_key": "3f40a70455c6"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "1a8a5dbaa6c8",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Se retiró como el jugador con más presencias en la historia de la selección de Venezuela, sumando 143 partidos jugados y siendo el capitán indiscutible durante más de una década.",
+          "_key": "3d8f7ee4d729"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "30e2f1cbe61a",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "W. Washington",
+          "_key": "c31a3731e30b"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "bf619ecae4c1",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Deivid Washington coincidió por primera vez en agosto de 2023 en el Santos FC con el venezolano, en un momento de transición donde la llegada del mediocampista venezolano se cruzó con la venta del joven delantero brasileño al Chelsea FC. El destino los volvió a juntar en febrero de 2025, cuando el atacante regresó cedido a préstamo al club brasileño.",
+          "_key": "ab720a41c6bf"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "74f021ec47da",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "X. Xenofobia",
+          "_key": "73b6e7b3ba49"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "c88786942b50",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Ha sido una voz activa contra la discriminación, liderando pronunciamientos colectivos con la selección de Venezuela, como el video difundido en noviembre de 2024 para exigir el fin del racismo y la xenofobia en el fútbol global. Alzó la voz tras los hostiles incidentes y controles migratorios sufridos por la delegación venezolana en Lima durante las Eliminatorias de noviembre de 2023.",
+          "_key": "963130d6dfa4"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "938be07db713",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Y. Yeso",
+          "_key": "0ea81667222d"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "8082ac1fb067",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "En 2013, mientras jugaba para el Hamburger SV sufrió un durísimo choque de cabezas durante un partido frente al Werder Bremen. El fuerte impacto le causó una fractura de mandíbula.Para su recuperación tuvo que llevar un apósito y yeso facial.",
+          "_key": "838fd01bef9e"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "5c1ba61e98ff",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Z. Zamora",
+          "_key": "c70c1f6bfdb3"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "328fb49b4740",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Debutó profesionalmente con el Zamora FC en 2007, además le permitió disputar su primer torneo internacional en la Copa Sudamericana y lo llevó a recibir su primera convocatoria con la selección mayor de Venezuela a principios de 2008.",
+          "_key": "ce6d9e9c82d3"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    }
+  ]
+}

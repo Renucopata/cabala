@@ -1,0 +1,371 @@
+{
+  "slug": "los-legionarios-de-la-verde",
+  "title": "Los legionarios de la Verde",
+  "dek": "La Verde vuelve a iniciar un camino, esta vez hacia el Mundial 2030 y para esto ahora puede mirar más allá de las fronteras. La convocatoria para la primera…",
+  "publishedAt": "2026-09-30T22:58:04",
+  "section": {
+    "name": "El Amistoso",
+    "slug": "elamistoso"
+  },
+  "issue": {
+    "number": 108,
+    "order": 3
+  },
+  "author": null,
+  "hero": {
+    "url": "https://www.revista-cabala.com/wp-content/uploads/2026/09/14-Legionarios.jpg",
+    "alt": "Los legionarios de la Verde",
+    "width": 1080,
+    "height": 1440
+  },
+  "layout": {
+    "hero": "photo",
+    "accent": "white"
+  },
+  "body": [
+    {
+      "_key": "28233a3c260e",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "La Verde vuelve a iniciar un camino, esta vez hacia el Mundial 2030 y para esto ahora puede mirar más allá de las fronteras. La convocatoria para la primera fecha FIFA post Mundial reúne a 15 futbolistas que desarrollan su carrera en el exterior, una cifra que refleja el crecimiento de la presencia boliviana fuera del país y que se convierte en la tercera lista con mayor cantidad de legionarios.",
+          "_key": "901902aabf28"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "5b23df2b0601",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "1. Gerónimo Govea",
+          "_key": "5ec560241951"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Montevideo Wanderers, Uruguay): El joven guardameta boliviano dio el salto al fútbol uruguayo tras consolidarse en las categorías juveniles de su país y disputar torneos internacionales juveniles. En su proceso de adaptación con el Montevideo Wanderers, sumó titularidades clave en la primera división charrúa en el invierno de 2026, destacando por sus reflejos bajo los tres palos en las victorias frente a Progreso y Nacional.",
+          "_key": "d6cf90c34d1a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "70e8c29bc0ca",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "2. Diego Medina",
+          "_key": "f5a179947a76"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (CSKA 1948 Sofia, Bulgaria): Convertido en uno de los laterales derechos con mayor proyección de Bolivia, Medina recaló en el balompié de Bulgaria tras brillar con Always Ready en la Copa Sudamericana. En el CSKA 1948 Sofia, se asentó rápidamente en el once inicial, sumando valiosos minutos de competencia europea de alto nivel durante las fases de clasificación de la Liga Conferencia de la UEFA de la temporada 2026-27.",
+          "_key": "97ab8e657db3"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "179cac00be5f",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "3. Roberto C.Fernández",
+          "_key": "75476104c52a"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Akron Togliatti, Rusia): Es uno de los futbolistas bolivianos con mayor regularidad y experiencia en el Viejo Continente. Luego de un exitoso paso por el Baltika Kaliningrad, Fernández se consolidó como una pieza inamovible en la banda izquierda del Akron Togliatti de la Liga Premier de Rusia, donde acumula más de 30 partidos y aporta asistencias clave en ofensiva, como la otorgada en septiembre de 2026 ante el Akhmat Grozny.",
+          "_key": "6c5a79ce4659"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "0253a934383c",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "4. Yomar Rocha",
+          "_key": "41c317943fc8"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Akron Togliatti, Rusia): Compartiendo vestuario en Rusia con su compatriota Fernández, Rocha dio el salto a Europa proveniente del Club Bolívar. Su despliegue físico y su vocación ofensiva le permitieron ganar protagonismo inmediato en el primer equipo, firmando momentos estelares como el gol anotado frente al histórico CSKA de Moscú en agosto de 2026.",
+          "_key": "e8e47ed3419b"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "e64c06addb24",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "5. Efraín Morales ",
+          "_key": "f4d183d5d9b3"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "(CF Montréal, Canadá / MLS): El espigado defensor central de raíces bolivianas ha desarrollado toda su carrera profesional en Norteamérica con el CF Montréal. En la exigente liga Major League Soccer (MLS), Morales se ha consolidado como un titular habitual en la zaga canadiense, sumando gran rodaje gracias a su excelente juego aéreo y pulcritud en la salida de balón.",
+          "_key": "81bdf477f38a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "70d035799007",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "6. Diego Arroyo",
+          "_key": "9ccef015a877"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Hapoel Petah Tikva, Israel): Buscando sumar roce internacional competitivo, el zaguero central se unió a las filas del fútbol israelí con el Hapoel Petah Tikva. Arroyo ha aprovechado cada oportunidad en el campeonato local, destacando por su solidez defensiva y juego físico para ganarse la consideración constante en el primer equipo y las convocatorias nacionales.",
+          "_key": "e5ed017eb211"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3934c358ae26",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "7. Marcelo Torrez",
+          "_key": "38c6c8c4424c"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Santos FC U20, Brasil): Una de las joyas de la zaga central de Bolivia. Torrez se encuentra puliendo sus condiciones en las divisiones inferiores del mítico Santos FC, donde ha tenido un rol protagónico en el exigente Campeonato Paulista Sub-20 y sumó minutos de enorme valor formativo en la famosa Copa São Paulo de Futebol Júnior (Copinha).",
+          "_key": "af738d892a5f"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "36f2aeddc9d8",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "8. Luis Haquín",
+          "_key": "53ec05702072"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Khor Fakkan, Emiratos Árabes Unidos): El experimentado capitán y pilar defensivo de “La Verde” expandió sus horizontes hacia el Medio Oriente en 2026. Tras un exitoso paso por diferentes ligas de Sudamérica, Haquín aporta toda su jerarquía, voz de mando y fortaleza en el juego aéreo dentro de la máxima división de los Emiratos Árabes Unidos.",
+          "_key": "8851f6dbd7c7"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "d1c563fdf304",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "9. Ramiro Vaca",
+          "_key": "979918be62d7"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Khor Fakkan Club, Emiratos Árabes Unidos): Tras completar un ciclo en el Wydad Casablanca de Marruecos donde acumuló 21 partidos oficiales, 5 goles y 2 asistencias, el talentoso volante ofensivo boliviano cambió de rumbo de forma inmediata. Fue anunciado oficialmente como nuevo refuerzo del Khor Fakkan de la UAE Pro League y compartirá vestuario en el Medio Oriente con su compatriota y capitán de la selección, el defensor central Luis Haquín.",
+          "_key": "4aab0ea0b05a"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "ac57feb6a81d",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "10. Gabriel Villamíl",
+          "_key": "dfb67a9e5d85"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (LDU Quito, Ecuador): El volante central boliviano se adaptó de gran manera a las exigencias físicas del fútbol ecuatoriano con la prestigiosa LDU Quito. Con el cuadro universitario ha disputado tanto la exigente LigaPro de Ecuador como torneos internacionales de la Conmebol, destacando por su despliegue y remate de media distancia.",
+          "_key": "52c310d154cb"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "9a5df260412b",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "11. Héctor Cuéllar",
+          "_key": "3411fc547671"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (CSKA 1948 Sofia, Bulgaria): Cuéllar se sumó a la legión boliviana en Bulgaria para darle balance al mediocampo del CSKA 1948 Sofia. Su polivalencia táctica pudiendo actuar como volante de contención o lateral le ha permitido sumar minutosy aportar tanto marca y goles en la Conference League.",
+          "_key": "382a4a20a305"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "d35a85c088d8",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "12. Óscar López",
+          "_key": "93760984ff22"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Getafe CF B / Getafe CF, España): Formado en las divisiones inferiores de España, López ha llevado un proceso de crecimiento sostenido. El mediocampista alterna con regularidad las convocatorias del filial del Getafe CF con llamados al primer equipo de LaLiga de España, registrando ya minutos oficiales en el fútbol de máxima categoría.",
+          "_key": "0695413ce4aa"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "1cfdbb60a47d",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "13. Miguel Terceros",
+          "_key": "c551b28454c7"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (Santos FC, Brasil): Es considerado el máximo estandarte de la nueva camada de futbolistas bolivianos. Formado en el club de Pelé, “Miguelito” logró asentarse en el plantel profesional del Santos FC en el exigente fútbol brasileño donde pelea el puesto con Neymar.",
+          "_key": "c44eb0bdb4b0"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "88b20e3ed85f",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "14. Fernando Nava",
+          "_key": "99d529f01648"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (CD Nacional, Portugal): El extremo ofensivo se encuentra desarrollando su carrera europea en el fútbol de Portugal con el CD Nacional de Madeira. Nava que destaca por su velocidad por las bandas y capacidad para encarar en el uno contra uno, ya debutó en el fútbol luso.",
+          "_key": "990a163f3865"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    },
+    {
+      "_key": "3d5703490f89",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "15. José Martínez",
+          "_key": "91774ab614c7"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " (CSKA 1948 Sofia, Bulgaria): Martínez completa el trío de futbolistas nacionales en el CSKA 1948 Sofia. El atacante ha dejado su huella en el club búlgaro gracias a su potencia ofensiva, registrando minutos oficiales en la liga local.",
+          "_key": "420eaf20d9de"
+        }
+      ],
+      "markDefs": [],
+      "_type": "block",
+      "style": "normal"
+    }
+  ]
+}

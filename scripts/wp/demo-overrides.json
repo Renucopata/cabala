@@ -1,0 +1,24 @@
+{
+  "leonardo-vaca-velocidad-entrega-y-perseverancia": {
+    "layout": { "hero": "flag", "accent": "red", "headlineLines": ["Leonardo", "Vaca"] },
+    "pullQuotes": [
+      { "afterParagraph": 4, "text": "Describo este presente gracias al trabajo silencioso que vengo haciendo ya hace unos años.", "attribution": "Leonardo Vaca" },
+      { "afterParagraph": 16, "text": "Los momentos malos siempre habrán y pasarán, y los momentos buenos siempre quedarán.", "attribution": "Leonardo Vaca" }
+    ]
+  },
+  "tomas-rincon-el-general-vinotinto": {
+    "layout": { "hero": "split", "accent": "green", "headlineLines": ["Tomás", "Rincón"] },
+    "pullQuotes": [
+      { "afterParagraph": 13, "text": "Yo toda mi vida soñé con tener un Ferrari, y siempre me prometí a mí mismo que cuando firmara con un gran equipo iba a comprármelo sí o sí.", "attribution": "Tomás Rincón" }
+    ]
+  },
+  "los-legionarios-de-la-verde": {
+    "layout": { "hero": "photo", "accent": "white" }
+  },
+  "brasil-pone-en-juego-el-futuro-de-las-bets": {
+    "layout": { "hero": "flag", "accent": "green" },
+    "pullQuotes": [
+      { "afterParagraph": 7, "text": "En 2026, 13 de los 20 clubes de la Série A tienen una casa de apuestas como patrocinador principal." }
+    ]
+  }
+}
