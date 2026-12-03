@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { nextArticle } from '~/utils/next-article'
+
+// A fresh page instance per article, so hero motion and WebGL planes re-mount.
+definePageMeta({ key: (route) => route.fullPath })
+
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const { data: article, error } = await useArticle(slug)
@@ -6,6 +11,10 @@ const { data: article, error } = await useArticle(slug)
 if (error.value || !article.value) {
   throw createError({ statusCode: 404, message: 'Artículo no encontrado', fatal: true })
 }
+
+const { data: issueArticles } = await useIssueArticles(computed(() => article.value?.issue?.number ?? 0))
+const next = computed(() => (issueArticles.value ? nextArticle(issueArticles.value, slug.value) : null))
+const root = ref<HTMLElement | null>(null)
 
 useSeoMeta({
   title: () => `${article.value!.title} | Revista Cábala`,
@@ -19,10 +28,11 @@ useSeoMeta({
 </script>
 
 <template>
-  <article v-if="article" :data-accent="article.layout.accent" class="article">
+  <article v-if="article" ref="root" :key="article.slug" :data-accent="article.layout.accent" class="article">
     <SiteHeader :issue="article.issue?.number" />
-    <ArticleHero :article="article" />
-    <ArticleBody :article="article" />
+    <ArticleHero :article="article" data-fade-on-leave />
+    <ArticleBody :article="article" data-fade-on-leave />
+    <ArticleNext v-if="next" :article="next" :fade-root="root" />
   </article>
 </template>
 
