@@ -154,3 +154,18 @@ Before full development, build a **first draft to show the client**. It's a work
 **Out of scope for Phase 0:** home, issue page design, Números, Secciones, Fixture, Contacto, comments, newsletter, OG images, migrating the full archive, redirects.
 
 **Accounts:** the owner creates and pays for Sanity (free plan), Vercel, and Mux if video is shown. The demo can start before Mux exists by using one video file uploaded to Sanity.
+
+## 13. Intro (approved 2026-12-03)
+
+A short intro plays on the reader's **first visit of each session only**. It never plays with reduced motion, and a tap skips it.
+
+1. The Cábala ball bounces (squash and stretch) and fills with colour as it bounces.
+2. The CÁBALA letters appear one by one.
+3. A line draws the outline of a magazine around the logo, and it turns into a magazine: a stack of pages behind it and a slight 3D tilt. The logo becomes the cover's masthead, and the cover fills with the photo of the article the reader opened.
+4. The magazine "opens into the photo": the cover grows to the exact position of the article's hero photo, the logo flies to the header, and the intro fades. The reader is left on the waving-flag hero.
+
+**Constraints:**
+- The page loads and renders underneath while the intro plays.
+- Whether to show it is decided by an inline script in `<head>` before first paint (sessionStorage + reduced motion), so returning readers never see a flash.
+- Total length about 3.5 s, longer only while the hero photo is still loading (capped at 5 s).
+- The logo is vectorised from the current PNG, keeping its shape.

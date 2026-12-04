@@ -164,3 +164,17 @@ export type ArticleSummary = Pick<Article, 'slug' | 'title' | 'dek' | 'section' 
 - [ ] **Step 2:** Deploy the Studio (`pnpm --dir studio deploy`, hostname `revista-cabala`) and the site to Vercel (`vercel --prod`), with the env vars set in Vercel, and add the Vercel URL to Sanity CORS origins.
 - [ ] **Step 3:** Verify on the live URL: Lighthouse mobile (LCP under 2.5s, CLS under 0.1), a screenshot at 390×844, and the Studio preview round-trip.
 - [ ] **Step 4:** Commit. **Stop: give the user both links (site + Studio).**
+
+## Phase 3b: intro (added 2026-12-03, spec §13)
+
+### Task 5b: Vector logo + first-visit intro that opens into the hero photo
+
+**Files:** Create `scripts/brand/trace-logo.ts` (potrace + pngjs), `app/brand/logo-paths.ts` (generated), `app/utils/intro.ts`, `app/composables/useIntro.ts`, `app/components/site/IntroLoader.vue`. Modify `app/app.vue`, `nuxt.config.ts` (inline head script), `app/composables/useHeadlineMotion.ts` (wait for the intro). Tests: `tests/unit/intro.test.ts`.
+
+**Interfaces:** `shouldPlayIntro(seen: string | null, reducedMotion: boolean): boolean` (also serialised into the head script). `groupGlyphs(subpaths: { d: string; minX: number; maxX: number }[], gap: number): string[]` merges overlapping subpaths (Á + its accent) into one path per letter, left to right. `useIntro(): { playing: Ref<boolean>; done: Promise<void> }`.
+
+- [ ] Failing tests: `shouldPlayIntro(null, false) === true`, `('1', false) === false`, `(null, true) === false`. `groupGlyphs` puts an accent that overlaps a letter's x-range into that letter and returns 6 groups for CÁBALA-like input.
+- [ ] Implement, then make the tests pass.
+- [ ] Trace the logo into ball and wordmark paths. Build the GSAP timeline (bounce + liquid fill → letters → magazine outline draw → pages and tilt + cover photo → grow to the hero rect + logo to the header → fade). Tap skips. The hero's headline motion starts when the intro finishes.
+- [ ] Verify with chrome-devtools: first load plays (screenshots at about 0.8 s, 2 s, 3 s and the end), a reload in the same session does not, reduced motion does not, desktop and mobile both work, and there's no horizontal scroll.
+- [ ] Commit. **Stop: show the user.**
