@@ -91,7 +91,7 @@ html.gl-on .next__media { background: transparent; }
   white-space: nowrap;
   font-size: min(calc(100cqi / (var(--chars) * var(--k))), var(--max));
 }
-.line--wide { font-stretch: 150%; --k: 1.08; --max: 6.5rem; }
+.line--wide { font-stretch: 150%; --k: 1.2; --max: 6.5rem; }
 .line--tall { font-stretch: 55%; --k: 0.56; --max: 8rem; color: var(--accent); }
 .next__cta {
   display: inline-block;

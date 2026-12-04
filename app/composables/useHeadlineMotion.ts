@@ -13,12 +13,18 @@ export function useHeadlineMotion(hero: Ref<HTMLElement | null>, title: Ref<HTML
     if (!hero.value || !title.value || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.registerPlugin(ScrollTrigger)
 
+    // During the first-visit intro the lines wait (hidden) until it has opened onto the hero.
+    const intro = useIntro()
+    const waiting = intro.active()
+
     ctx = gsap.context(() => {
       const wide = title.value!.querySelectorAll<HTMLElement>('.line--wide')
       const tall = title.value!.querySelectorAll<HTMLElement>('.line--tall')
 
-      gsap.fromTo(wide, { '--stretch': '58%', opacity: 0 }, { '--stretch': '150%', opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.12 })
-      gsap.fromTo(tall, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 1, ease: 'expo.out', delay: 0.18, stagger: 0.12 })
+      const enter = gsap.timeline({ paused: waiting })
+      enter.fromTo(wide, { '--stretch': '58%', opacity: 0 }, { '--stretch': '150%', opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.12 }, 0)
+      enter.fromTo(tall, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 1, ease: 'expo.out', stagger: 0.12 }, 0.18)
+      if (waiting) intro.done.then(() => enter.play())
 
       gsap.to(wide, {
         '--stretch': '112%',

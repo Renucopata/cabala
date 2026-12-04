@@ -1,3 +1,4 @@
 <template>
+  <SiteIntro />
   <NuxtPage />
 </template>

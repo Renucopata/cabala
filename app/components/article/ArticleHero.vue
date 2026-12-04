@@ -93,7 +93,7 @@ const date = computed(() =>
   white-space: nowrap;
   font-size: min(calc(100cqi / (var(--chars) * var(--k))), var(--max));
 }
-.line--wide { font-stretch: var(--stretch, 150%); --k: 1.08; --max: 8.5rem; }
+.line--wide { font-stretch: var(--stretch, 150%); --k: 1.2; --max: 8.5rem; }
 .line--tall { font-stretch: 55%; --k: 0.56; --max: 10rem; color: var(--accent); line-height: 0.8; }
 
 .hero__rest {

@@ -20,6 +20,7 @@ pnpm test                      # Vitest unit tests (tests/unit)
 pnpm vitest run tests/unit/normalize.test.ts   # a single test file
 pnpm vitest run -t "drops empty paragraphs"    # a single test by name
 pnpm import:wp                 # re-import the demo #108 articles from WordPress into content/fixtures
+pnpm tsx scripts/brand/trace-logo.ts  # re-vectorise public/brand/logo.png into app/brand/logo-paths.ts
 ```
 
 Node 22 and pnpm 10. Nuxt 4 warns below Node 22.21; upgrade Node if something odd happens.
