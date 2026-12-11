@@ -10,3 +10,9 @@ dist/
 .vercel/
 studio/node_modules/
 studio/dist/
+
+# Internal working files: kept locally, never published
+docs/
+CLAUDE.md
+.claude/
+graphify-out/
