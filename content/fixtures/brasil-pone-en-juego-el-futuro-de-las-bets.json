@@ -23,7 +23,12 @@
     "accent": "green"
   },
   "sticker": {
-    "title": "Brasil y las bets"
+    "title": "Brasil y las bets",
+    "crop": {
+      "x": 0.15,
+      "y": 1,
+      "zoom": 1.25
+    }
   },
   "body": [
     {

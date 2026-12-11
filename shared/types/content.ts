@@ -18,6 +18,9 @@ export type BodyBlock = PortableTextBlock | FigureBlock | PullQuoteBlock | Video
 export type HeroLayout = 'flag' | 'split' | 'photo'
 export type Accent = 'red' | 'green' | 'white'
 
+/** Which part of the photo a sticker shows: focus point (0 to 1) and zoom (1 = as wide as it fits). */
+export type StickerCrop = { x: number; y: number; zoom: number }
+
 export type Article = {
   slug: string
   title: string
@@ -29,7 +32,7 @@ export type Article = {
   hero: ImageRef
   layout: { hero: HeroLayout; accent: Accent; headlineLines?: string[] }
   /** Album sticker overrides. Empty means the hero photo and the headline. */
-  sticker?: { title?: string; image?: ImageRef }
+  sticker?: { title?: string; image?: ImageRef; crop?: StickerCrop }
   body: BodyBlock[]
 }
 

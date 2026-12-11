@@ -13,10 +13,10 @@ export default defineNuxtConfig({
       meta: [{ name: 'theme-color', content: '#000000' }],
       link: [{ rel: 'preload', href: '/fonts/anybody-var-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' }],
       // Decide before first paint whether the intro plays (mirrors shouldPlayIntro in app/utils/intro.ts),
-      // so returning readers never see it flash.
+      // so returning readers never see it flash. Articles only, until the album gets its own intro.
       script: [{
         tagPosition: 'head',
-        innerHTML: "(function(){try{var k='cabala:intro';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem(k)===null){document.documentElement.classList.add('has-intro');sessionStorage.setItem(k,'1')}}catch(e){}})()",
+        innerHTML: "(function(){try{var k='cabala:intro';if(location.pathname.indexOf('/articulos/')===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem(k)===null){document.documentElement.classList.add('has-intro');sessionStorage.setItem(k,'1')}}catch(e){}})()",
       }],
     },
   },

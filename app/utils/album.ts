@@ -1,4 +1,4 @@
-import type { ArticleSummary } from '#shared/types/content'
+import type { ArticleSummary, StickerCrop } from '#shared/types/content'
 import { splitHeadline } from './headline'
 
 /** Sticker spaces on one album page. */
@@ -40,3 +40,17 @@ export function parsePlaced(raw: string | null, valid: string[]): string[] {
 
 export const stickerTitle = (a: ArticleSummary) =>
   a.sticker?.title ?? splitHeadline(a.title, a.layout.headlineLines).lines.join(' ')
+
+/** A small, fixed tilt per sticker, as if stuck by hand. */
+export const stickerTilt = (number: number) => [-1.4, 1.1, 0.7, -0.8, 1.5][number % 5]!
+
+/** Inline style that shows `crop` of an image inside a clipped box. Shared by the sticker and the zoom into it. */
+export function cropStyle({ x, y, zoom }: StickerCrop = { x: 0.5, y: 0, zoom: 1 }) {
+  return {
+    width: `${zoom * 100}%`,
+    height: `${zoom * 100}%`,
+    left: `${(1 - zoom) * x * 100}%`,
+    top: `${(1 - zoom) * y * 100}%`,
+    objectPosition: `${x * 100}% ${y * 100}%`,
+  }
+}

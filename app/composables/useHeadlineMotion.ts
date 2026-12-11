@@ -13,9 +13,11 @@ export function useHeadlineMotion(hero: Ref<HTMLElement | null>, title: Ref<HTML
     if (!hero.value || !title.value || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.registerPlugin(ScrollTrigger)
 
-    // During the first-visit intro the lines wait (hidden) until it has opened onto the hero.
+    // While the intro or the album zoom covers the hero, the lines wait (hidden) until it can be seen.
     const intro = useIntro()
-    const waiting = intro.active()
+    const entrance = useEntrance()
+    const waiting = intro.active() || entrance.active()
+    const revealed = intro.active() ? intro.done : entrance.done()
 
     ctx = gsap.context(() => {
       const wide = title.value!.querySelectorAll<HTMLElement>('.line--wide')
@@ -24,7 +26,7 @@ export function useHeadlineMotion(hero: Ref<HTMLElement | null>, title: Ref<HTML
       const enter = gsap.timeline({ paused: waiting })
       enter.fromTo(wide, { '--stretch': '58%', opacity: 0 }, { '--stretch': '150%', opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.12 }, 0)
       enter.fromTo(tall, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 1, ease: 'expo.out', stagger: 0.12 }, 0.18)
-      if (waiting) intro.done.then(() => enter.play())
+      if (waiting) revealed.then(() => enter.play())
 
       gsap.to(wide, {
         '--stretch': '112%',
