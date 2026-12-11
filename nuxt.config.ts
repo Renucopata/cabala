@@ -20,6 +20,14 @@ export default defineNuxtConfig({
       }],
     },
   },
+  runtimeConfig: {
+    // Used for link previews. Change with NUXT_PUBLIC_SITE_URL when the real domain is connected.
+    public: { siteUrl: 'https://cabala-demo.vercel.app' },
+  },
+  routeRules: {
+    // Demo only: keeps search engines away. REMOVE AT LAUNCH, or the real site will not be indexed.
+    '/**': { headers: { 'X-Robots-Tag': 'noindex' } },
+  },
   nitro: {
     serverAssets: [
       { baseName: 'fixtures', dir: fileURLToPath(new URL('./content/fixtures', import.meta.url)) },

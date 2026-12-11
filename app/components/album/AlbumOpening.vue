@@ -32,7 +32,7 @@ const month = computed(() => {
   color: #000;
 }
 .opening__month { margin: 0; padding: 5cqh 6cqw 0; font: 800 clamp(0.875rem, 4cqh, 1.5rem) / 1 var(--font-display); font-stretch: 125%; }
-.opening__num { margin: 2.5cqh 0 0 5cqw; font: 900 min(40cqh, 42cqw) / 0.78 var(--font-display); font-stretch: 75%; letter-spacing: -0.03em; color: var(--c-green); }
+.opening__num { margin: 2.5cqh 0 0 5cqw; font: 900 min(46cqh, 54cqw) / 0.78 var(--font-display); font-stretch: 75%; letter-spacing: -0.03em; color: var(--c-green); }
 .opening__index {
   position: absolute;
   inset: auto 6cqw 14cqh;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import type { ArticleSummary } from '#shared/types/content'
-import { paginate, PER_PAGE, spreadOf } from '~/utils/album'
+import { paginate, PER_PAGE, placedKey, spreadOf } from '~/utils/album'
 
 const { data: issue, error } = await useIssue('latest')
 if (error.value || !issue.value) throw createError({ statusCode: 404, message: 'Edición no encontrada', fatal: true })
@@ -12,17 +12,27 @@ const { placed, place, clear } = usePlacedStickers(issue.value.number, articles.
 
 const root = ref<HTMLElement | null>(null)
 const book = ref<HTMLElement | null>(null)
-const page = ref(0)
+const page = useAlbumPage()
 const nudged = ref<string | null>(null)
+const { wide, turn, canTurn, goTo, onSwipeStart, onSwipeEnd } = useAlbumTurn(book, page, pages.length)
 
+// Phones see one page, wide screens a pair. Both are marked here and CSS picks one.
 const tray = computed(() =>
   articles
     .map((article, i) => {
       const p = Math.floor(i / PER_PAGE)
-      return { article, number: i + 1, onPage: p === page.value, onSpread: spreadOf(p) === spreadOf(page.value) }
+      return { article, page: p, number: i + 1, onPage: p === page.value, onSpread: spreadOf(p) === spreadOf(page.value) }
     })
     .filter((it) => !placed.value.includes(it.article.slug)),
 )
+const pageDone = computed(() => !tray.value.some((it) => it.onPage))
+const spreadDone = computed(() => !tray.value.some((it) => it.onSpread))
+const hint = computed(() => {
+  if (!placed.value.length) return 'Arrastra la figurita a su lugar'
+  if (pages.length < 2) return ''
+  const shown = pages.map((_, i) => i).filter((i) => (wide.value ? spreadOf(i) === spreadOf(page.value) : i === page.value))
+  return `${shown.length > 1 ? 'Páginas' : 'Página'} ${shown.map((i) => i + 1).join(' y ')} de ${pages.length}`
+})
 
 const enterArticle = useStickerEnter()
 function enter(article: ArticleSummary) {
@@ -57,15 +67,52 @@ async function nudge(slug: string) {
   await nextTick()
   nudged.value = slug
 }
+
+// Completing a page is celebrated once, when the reader comes back to it.
+const partyKey = `${placedKey(issue.value.number)}:fiesta`
+const party = ref(false)
+function celebrate() {
+  if (!pages[page.value]?.every((a) => placed.value.includes(a.slug))) return
+  try {
+    const seen: number[] = JSON.parse(localStorage.getItem(partyKey) ?? '[]')
+    if (seen.includes(page.value)) return
+    localStorage.setItem(partyKey, JSON.stringify([...seen, page.value]))
+  } catch { return }
+  party.value = !matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+function startAgain() {
+  clear()
+  page.value = 0
+  try { localStorage.removeItem(partyKey) } catch { /* private mode */ }
+}
+
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowRight') void turn(1)
+  else if (e.key === 'ArrowLeft') void turn(-1)
+}
 let hintTimer: ReturnType<typeof setTimeout> | undefined
 onMounted(() => {
+  window.addEventListener('keydown', onKey)
   if (!placed.value.length && articles[0]) hintTimer = setTimeout(() => void nudge(articles[0]!.slug), 900)
+  celebrate()
 })
-onBeforeUnmount(() => clearTimeout(hintTimer))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  clearTimeout(hintTimer)
+})
 
+const $img = useImage()
+const { siteUrl } = useRuntimeConfig().public
+const title = `Revista Cábala #${issue.value.number}: el álbum`
+const description = 'Pega cada figurita en su lugar y entra a leer su historia.'
 useSeoMeta({
-  title: `Revista Cábala #${issue.value.number}: el álbum`,
-  description: 'Pega cada figurita en su lugar y entra a leer su historia.',
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogType: 'website',
+  ogImage: articles[0] ? absoluteUrl($img(articles[0].hero.url, { width: 1280, format: 'jpeg' }), siteUrl) : undefined,
+  twitterCard: 'summary_large_image',
 })
 </script>
 
@@ -74,7 +121,7 @@ useSeoMeta({
     <h1 class="visually-hidden">Revista Cábala, edición {{ issue.number }}</h1>
     <SiteHeader :issue="issue.number" data-chrome />
     <div class="album__table">
-      <div ref="book" class="book">
+      <div ref="book" class="book" @pointerdown="onSwipeStart" @pointerup="onSwipeEnd">
         <AlbumOpening
           class="leaf leaf--left leaf--wide-only"
           :class="{ 'is-spread': spreadOf(page) === 0 }"
@@ -96,22 +143,38 @@ useSeoMeta({
           @open="open"
           @nudge="nudge"
         />
+        <AlbumEnd
+          v-if="pages.length % 2 === 0"
+          class="leaf leaf--right leaf--wide-only"
+          :class="{ 'is-spread': spreadOf(page) === pages.length / 2 }"
+          data-leaf="end"
+        />
       </div>
     </div>
     <AlbumTray
       data-chrome
       :items="tray"
       :dragging="dragging"
-      :hint="!placed.length"
       :nudged="nudged"
       @grab="(e, a) => onPointerDown(e, a.slug)"
       @tap="(e, a) => onClick(e, a.slug)"
     >
-      <div v-if="!tray.length" class="done">
+      <template #bar>
+        <button v-if="pages.length > 1" type="button" aria-label="Página anterior" :disabled="!canTurn(-1)" @click="turn(-1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7" /></svg>
+        </button>
+        <span aria-live="polite">{{ hint }}</span>
+        <button v-if="pages.length > 1" type="button" aria-label="Página siguiente" :disabled="!canTurn(1)" @click="turn(1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" /></svg>
+        </button>
+      </template>
+      <div class="done" :class="{ 'done--page': pageDone, 'done--spread': spreadDone }">
         <p>Toca una figurita para volver a leerla.</p>
-        <button type="button" @click="clear">Despegar todas</button>
+        <button v-if="tray.length" type="button" @click="goTo(tray[0]!.page)">Seguir pegando</button>
+        <button v-else-if="articles.length" type="button" @click="startAgain">Despegar todas</button>
       </div>
     </AlbumTray>
+    <AlbumCelebration v-if="party" @end="party = false" />
   </main>
 </template>
 
@@ -147,15 +210,17 @@ useSeoMeta({
   height: min(100cqh, 140cqw);
   perspective: 1800px;
   box-shadow: 0 22px 44px rgb(0 0 0 / 0.7);
+  touch-action: pan-y pinch-zoom; /* sideways swipes turn the page */
 }
-.leaf { grid-area: 1 / 1; visibility: hidden; border-radius: 3px; backface-visibility: hidden; }
+.leaf { grid-area: 1 / 1; visibility: hidden; border-radius: 3px; }
 .leaf.is-page { visibility: visible; }
 .leaf--wide-only { display: none; }
 
-.done { position: absolute; inset: 26px 16px auto; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.done { position: absolute; inset: 34px 16px auto; display: none; justify-items: center; gap: 12px; text-align: center; }
+.done--page { display: grid; }
 .done p { margin: 0; line-height: 1.3; }
 .done button {
-  padding: 12px 18px;
+  padding: 13px 18px;
   border: 2px solid #fff;
   background: none;
   color: #fff;
@@ -176,5 +241,7 @@ useSeoMeta({
   .leaf::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
   .leaf--left::after { background: linear-gradient(270deg, rgb(0 0 0 / 0.34), transparent 9%); }
   .leaf--right::after { background: linear-gradient(90deg, rgb(0 0 0 / 0.34), transparent 9%); }
+  .done--page { display: none; }
+  .done--spread { display: grid; }
 }
 </style>

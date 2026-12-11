@@ -4,13 +4,13 @@ import type { ArticleSummary } from '#shared/types/content'
 export type TrayItem = { article: ArticleSummary; number: number; onPage: boolean; onSpread: boolean }
 
 /** Loose stickers for the visible page. Scrolls sideways; pulling one upward lifts it. */
-defineProps<{ items: TrayItem[]; dragging: string | null; hint: boolean; nudged: string | null }>()
+defineProps<{ items: TrayItem[]; dragging: string | null; nudged: string | null }>()
 const emit = defineEmits<{ grab: [PointerEvent, ArticleSummary]; tap: [MouseEvent, ArticleSummary] }>()
 </script>
 
 <template>
   <section class="tray" aria-label="Figuritas por pegar">
-    <p class="tray__hint" :class="{ 'is-on': hint && items.length }">Arrastra la figurita a su lugar</p>
+    <div class="tray__bar"><slot name="bar" /></div>
     <ul class="tray__list" data-lenis-prevent>
       <li
         v-for="it in items"
@@ -37,21 +37,40 @@ const emit = defineEmits<{ grab: [PointerEvent, ArticleSummary]; tap: [MouseEven
 
 <style scoped>
 .tray { position: relative; z-index: 3; height: var(--tray-h); }
-.tray__hint {
-  margin: 0;
-  height: 26px;
-  font: 800 0.875rem / 26px var(--font-display);
+.tray__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  font: 800 0.875rem / 1 var(--font-display);
   font-stretch: 110%;
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.3s;
+  white-space: nowrap;
+  pointer-events: none;
 }
-.tray__hint.is-on { opacity: 1; }
+/* Narrower type, so the hint still fits a 360px phone between the arrows. */
+.tray__bar:has(button) { font-stretch: 78%; }
+.tray__bar :deep(button) {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tray__bar :deep(button:disabled) { opacity: 0.3; cursor: default; }
+.tray__bar :deep(svg) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.5; }
 .tray__list {
   display: flex;
   gap: 12px;
   margin: -14px 0 0; /* headroom, so a nudged sticker is not cut off */
-  padding: 24px 16px 18px;
+  padding: 22px 16px 18px;
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
@@ -61,7 +80,7 @@ const emit = defineEmits<{ grab: [PointerEvent, ArticleSummary]; tap: [MouseEven
 .tray__list::-webkit-scrollbar { display: none; }
 /* Auto margins centre a short row without cutting off a long one. */
 .tray__list::before, .tray__list::after { content: ''; margin: auto; }
-.tray__item { display: none; flex: none; width: calc((var(--tray-h) - 56px) * 0.75); }
+.tray__item { display: none; flex: none; width: calc((var(--tray-h) - 58px) * 0.75); }
 .tray__item.is-page { display: block; }
 .tray__item a {
   display: block;

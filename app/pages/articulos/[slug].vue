@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PER_PAGE } from '~/utils/album'
 import { nextArticle } from '~/utils/next-article'
 
 // A fresh page instance per article, so hero motion and WebGL planes re-mount.
@@ -16,12 +17,26 @@ const { data: issueArticles } = await useIssueArticles(computed(() => article.va
 const next = computed(() => (issueArticles.value ? nextArticle(issueArticles.value, slug.value) : null))
 const root = ref<HTMLElement | null>(null)
 
+// Reading an article sticks its sticker in the album, however the reader got here.
+const issueSlugs = issueArticles.value?.map((a) => a.slug) ?? []
+const { placed, place } = usePlacedStickers(article.value.issue?.number ?? 0, issueSlugs)
+const albumPage = useAlbumPage()
+onMounted(() => {
+  const i = issueSlugs.indexOf(slug.value)
+  if (i === -1) return
+  place(slug.value)
+  albumPage.value = Math.floor(i / PER_PAGE)
+})
+
+const $img = useImage()
+const { siteUrl } = useRuntimeConfig().public
+
 useSeoMeta({
   title: () => `${article.value!.title} | Revista Cábala`,
   description: () => article.value!.dek,
   ogTitle: () => article.value!.title,
   ogDescription: () => article.value!.dek,
-  ogImage: () => article.value!.hero.url,
+  ogImage: () => absoluteUrl($img(article.value!.hero.url, { width: 1280, format: 'jpeg' }), siteUrl),
   ogType: 'article',
   twitterCard: 'summary_large_image',
 })
@@ -33,6 +48,7 @@ useSeoMeta({
     <ArticleHero :article="article" data-fade-on-leave />
     <ArticleBody :article="article" data-fade-on-leave />
     <ArticleNext v-if="next" :article="next" :fade-root="root" />
+    <AlbumBackLink v-if="issueSlugs.length" :stuck="placed.length" :total="issueSlugs.length" data-fade-on-leave />
   </article>
 </template>
 
