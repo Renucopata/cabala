@@ -21,6 +21,9 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    serverAssets: [{ baseName: 'fixtures', dir: fileURLToPath(new URL('./content/fixtures', import.meta.url)) }],
+    serverAssets: [
+      { baseName: 'fixtures', dir: fileURLToPath(new URL('./content/fixtures', import.meta.url)) },
+      { baseName: 'issues', dir: fileURLToPath(new URL('./content/issues', import.meta.url)) },
+    ],
   },
 })

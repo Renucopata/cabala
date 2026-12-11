@@ -17,6 +17,7 @@
   },
   "brasil-pone-en-juego-el-futuro-de-las-bets": {
     "layout": { "hero": "flag", "accent": "green" },
+    "sticker": { "title": "Brasil y las bets" },
     "pullQuotes": [
       { "afterParagraph": 7, "text": "En 2026, 13 de los 20 clubes de la Série A tienen una casa de apuestas como patrocinador principal." }
     ]

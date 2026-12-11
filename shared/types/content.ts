@@ -28,7 +28,18 @@ export type Article = {
   author: { name: string; role?: string } | null
   hero: ImageRef
   layout: { hero: HeroLayout; accent: Accent; headlineLines?: string[] }
+  /** Album sticker overrides. Empty means the hero photo and the headline. */
+  sticker?: { title?: string; image?: ImageRef }
   body: BodyBlock[]
 }
 
-export type ArticleSummary = Pick<Article, 'slug' | 'title' | 'dek' | 'section' | 'issue' | 'hero' | 'layout'>
+export type ArticleSummary = Pick<Article, 'slug' | 'title' | 'dek' | 'section' | 'issue' | 'hero' | 'layout' | 'sticker'>
+
+/** One edition of the magazine, shown as a sticker album: one space per article. */
+export type Issue = {
+  number: number
+  title: string
+  date: string
+  accent: Accent
+  articles: ArticleSummary[]
+}

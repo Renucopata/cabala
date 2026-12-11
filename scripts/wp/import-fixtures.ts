@@ -12,7 +12,7 @@ const ISSUE = 108
 const ISSUE_CATEGORY = 6
 const DEMO_COUNT = 4
 
-type Override = Partial<Pick<Article, 'layout'>> & {
+type Override = Partial<Pick<Article, 'layout' | 'sticker'>> & {
   pullQuotes?: { afterParagraph: number; text: string; attribution?: string }[]
 }
 
@@ -40,7 +40,7 @@ function applyOverride(article: Article, o: Override | undefined): Article {
     const idx = body.findIndex((b) => b._type === 'block' && ++seen === q.afterParagraph)
     body.splice(idx === -1 ? body.length : idx + 1, 0, { _type: 'pullQuote', _key: randomKey(12), text: q.text, ...(q.attribution ? { attribution: q.attribution } : {}) })
   }
-  return { ...article, layout: { ...article.layout, ...o.layout }, body }
+  return { ...article, layout: { ...article.layout, ...o.layout }, ...(o.sticker ? { sticker: o.sticker } : {}), body }
 }
 
 async function main() {
