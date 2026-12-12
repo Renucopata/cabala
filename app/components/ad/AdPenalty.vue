@@ -336,7 +336,7 @@ p.final__words { font: 900 clamp(1.25rem, 6.6cqw, 1.75rem) / 1 var(--font-displa
 }
 @keyframes float { from { translate: 0 -4px; } to { translate: 0 5px; } }
 .card__name { position: absolute; left: 7%; top: 10%; font: 900 2.25rem / 0.9 var(--font-display); font-stretch: 130%; }
-.card__text { position: absolute; left: 7%; bottom: 9%; width: 50%; font: 800 1rem / 1 var(--font-display); font-stretch: 78%; }
+.card__text { position: absolute; left: 7%; bottom: 9%; font: 800 0.9375rem / 1 var(--font-display); font-stretch: 62%; }
 .card__chip { position: absolute; left: 7%; top: 46%; width: 15%; aspect-ratio: 1.3; border-radius: 5px; background: linear-gradient(90deg, #0000 46%, #0006 46% 54%, #0000 54%), linear-gradient(#0000 44%, #0006 44% 56%, #0000 56%), #f6f1df; }
 .card__flag { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card__glare { position: absolute; inset: 0; background: linear-gradient(115deg, transparent calc(var(--glare) - 22%), rgb(255 255 255 / 0.65) var(--glare), transparent calc(var(--glare) + 16%)); }
