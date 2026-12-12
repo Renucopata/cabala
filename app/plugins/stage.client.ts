@@ -14,6 +14,13 @@ export default defineNuxtPlugin(() => {
   const { stage, quality } = useStage()
 
   onNuxtReady(async () => {
+    // The GPU check and Three.js are heavy: during the first-visit intro they would make it skip.
+    const intro = useIntro()
+    if (intro.active()) {
+      await intro.done
+      await useEntrance().done()
+    }
+
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     const saveData = Boolean((navigator as any).connection?.saveData)
     let gpuTier: number | null = null

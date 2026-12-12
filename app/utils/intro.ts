@@ -1,10 +1,16 @@
 /** sessionStorage key that marks the intro as seen for this session. */
 export const INTRO_KEY = 'cabala:intro'
 
-/** Play the intro only on the first visit of the session, and never with reduced motion. */
-export function shouldPlayIntro(seen: string | null, reducedMotion: boolean): boolean {
-  return !reducedMotion && seen === null
-}
+/**
+ * Inline <head> script (see nuxt.config.ts). Decides before first paint whether an
+ * intro plays, so returning readers never see it flash: first visit of the session
+ * to the album or an article, and never with reduced motion. If the app has not
+ * taken over after 7 s (useIntro().start), the page is shown without it.
+ */
+export const INTRO_SCRIPT = `(function(){try{var h=document.documentElement,k='${INTRO_KEY}',p=location.pathname;
+if((p!=='/'&&p.indexOf('/articulos/')!==0)||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem(k)!==null)return;
+sessionStorage.setItem(k,'1');h.classList.add('has-intro');
+setTimeout(function(){if(!h.dataset.intro)h.classList.remove('has-intro')},7000)}catch(e){}})()`
 
 export interface Subpath { d: string; minX: number; maxX: number }
 

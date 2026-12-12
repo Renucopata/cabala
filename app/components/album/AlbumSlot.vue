@@ -9,14 +9,14 @@ const emit = defineEmits<{ open: [MouseEvent]; nudge: [] }>()
 
 <template>
   <li class="slot" :class="{ 'slot--target': target }" :data-slot="article.slug" :style="{ '--tilt': `${stickerTilt(number)}deg` }">
+    <div class="slot__empty" :aria-hidden="placed" @click="emit('nudge')">
+      <span class="slot__num" aria-hidden="true">{{ number }}</span>
+      <span class="slot__section">{{ article.section.name }}</span>
+    </div>
     <a v-if="placed" class="slot__sticker" :href="`/articulos/${article.slug}`" draggable="false" @click="emit('open', $event)">
       <span class="visually-hidden">Leer: {{ article.title }}</span>
       <AlbumSticker :article="article" :number="number" aria-hidden="true" />
     </a>
-    <div v-else class="slot__empty" @click="emit('nudge')">
-      <span class="slot__num" aria-hidden="true">{{ number }}</span>
-      <span class="slot__section">{{ article.section.name }}</span>
-    </div>
   </li>
 </template>
 
@@ -41,6 +41,7 @@ const emit = defineEmits<{ open: [MouseEvent]; nudge: [] }>()
 .slot--target .slot__empty { border-color: var(--c-red); background: #fff; scale: 1.04; }
 .slot--target .slot__num { color: var(--c-red); }
 .slot__sticker {
+  position: relative;
   display: block;
   color: inherit;
   text-decoration: none;

@@ -4,7 +4,7 @@ import type { ArticleSummary } from '#shared/types/content'
 import { paginate, PER_PAGE, placedKey, spreadOf } from '~/utils/album'
 
 const { data: issue, error } = await useIssue('latest')
-if (error.value || !issue.value) throw createError({ statusCode: 404, message: 'Edición no encontrada', fatal: true })
+if (error.value || !issue.value) throw createError({ statusCode: error.value?.statusCode === 404 ? 404 : 503, message: 'No se pudo cargar el álbum', fatal: true })
 
 const articles = issue.value.articles
 const pages = paginate(articles)
@@ -33,6 +33,9 @@ const hint = computed(() => {
   const shown = pages.map((_, i) => i).filter((i) => (wide.value ? spreadOf(i) === spreadOf(page.value) : i === page.value))
   return `${shown.length > 1 ? 'Páginas' : 'Página'} ${shown.map((i) => i + 1).join(' y ')} de ${pages.length}`
 })
+
+const intro = useIntro()
+const { playing, skip } = useAlbumIntro(root, book)
 
 const enterArticle = useStickerEnter()
 function enter(article: ArticleSummary) {
@@ -87,21 +90,29 @@ function startAgain() {
 }
 
 const onKey = (e: KeyboardEvent) => {
+  if (intro.active()) return
   if (e.key === 'ArrowRight') void turn(1)
   else if (e.key === 'ArrowLeft') void turn(-1)
 }
 let hintTimer: ReturnType<typeof setTimeout> | undefined
-onMounted(() => {
-  window.addEventListener('keydown', onKey)
+let left = false
+function ready() {
+  if (left) return
   if (!placed.value.length && articles[0]) hintTimer = setTimeout(() => void nudge(articles[0]!.slug), 900)
   celebrate()
+}
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  if (intro.active()) void intro.done.then(ready)
+  else ready()
 })
 onBeforeUnmount(() => {
+  left = true
   window.removeEventListener('keydown', onKey)
   clearTimeout(hintTimer)
 })
 
-const $img = useImage()
+const photoUrl = usePhotoUrl()
 const { siteUrl } = useRuntimeConfig().public
 const title = `Revista Cábala #${issue.value.number}: el álbum`
 const description = 'Pega cada figurita en su lugar y entra a leer su historia.'
@@ -111,7 +122,7 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogType: 'website',
-  ogImage: articles[0] ? absoluteUrl($img(articles[0].hero.url, { width: 1280, format: 'jpeg' }), siteUrl) : undefined,
+  ogImage: articles[0] ? absoluteUrl(photoUrl(articles[0].hero.url, 1280, 'jpeg'), siteUrl) : undefined,
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -120,8 +131,10 @@ useSeoMeta({
   <main v-if="issue" ref="root" class="album">
     <h1 class="visually-hidden">Revista Cábala, edición {{ issue.number }}</h1>
     <SiteHeader :issue="issue.number" data-chrome />
+    <AlbumIntro v-if="playing" @skip="skip" />
     <div class="album__table">
       <div ref="book" class="book" @pointerdown="onSwipeStart" @pointerup="onSwipeEnd">
+        <div v-if="playing" class="extra block" aria-hidden="true" />
         <AlbumOpening
           class="leaf leaf--left leaf--wide-only"
           :class="{ 'is-spread': spreadOf(page) === 0 }"
@@ -149,6 +162,12 @@ useSeoMeta({
           :class="{ 'is-spread': spreadOf(page) === pages.length / 2 }"
           data-leaf="end"
         />
+        <!-- Only for the intro: a loose page (the opening page is its other side) and the cover. -->
+        <div v-if="playing" class="extra flap" aria-hidden="true">
+          <AlbumEnd class="flap__face" />
+          <AlbumOpening class="flap__face flap__back" :issue="issue" :placed="placed" />
+        </div>
+        <AlbumCover v-if="playing" class="extra" :issue="issue.number" aria-hidden="true" />
       </div>
     </div>
     <AlbumTray
@@ -216,6 +235,20 @@ useSeoMeta({
 .leaf.is-page { visibility: visible; }
 .leaf--wide-only { display: none; }
 
+/* The full intro plays with the album itself, over a black layer (AlbumIntro, z-index 4). */
+.extra { display: none; grid-area: 1 / 1; }
+html.has-intro .extra { display: block; }
+html.has-intro .album__table { position: relative; z-index: 5; }
+html.has-intro .book { opacity: 0; }
+html.has-intro [data-chrome] { opacity: 0; }
+html.has-intro .leaf--wide-only { visibility: hidden; }
+.cover.extra { z-index: 8; }
+.flap { z-index: 7; transform-style: preserve-3d; transform-origin: 0 50%; }
+.flap__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap__back { transform: rotateY(180deg); }
+/* The pages under the cover, seen edge on. */
+.block { border-radius: 3px; box-shadow: 1px 1px #deded6, 2px 2px #8f8f88, 3px 3px #deded6, 4px 4px #8f8f88, 5px 5px #deded6, 6px 6px #8f8f88, 7px 7px #deded6, 8px 8px #6e6e68; }
+
 .done { position: absolute; inset: 34px 16px auto; display: none; justify-items: center; gap: 12px; text-align: center; }
 .done--page { display: grid; }
 .done p { margin: 0; line-height: 1.3; }
@@ -234,12 +267,14 @@ useSeoMeta({
   .book { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100cqw, 100cqh * 1.72); height: min(100cqh, 100cqw / 1.5); }
   .leaf--wide-only { display: block; }
   .leaf--left { grid-area: 1 / 1; border-radius: 4px 0 0 4px; }
+  .extra { grid-area: 1 / 2; }
   .leaf--right { grid-area: 1 / 2; border-radius: 0 4px 4px 0; }
   .leaf.is-page { visibility: hidden; }
   .leaf.is-spread { visibility: visible; }
   /* The fold between the two pages. */
   .leaf::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
-  .leaf--left::after { background: linear-gradient(270deg, rgb(0 0 0 / 0.34), transparent 9%); }
+  .flap__back::after { content: ''; position: absolute; inset: 0; }
+  .leaf--left::after, .flap__back::after { background: linear-gradient(270deg, rgb(0 0 0 / 0.34), transparent 9%); }
   .leaf--right::after { background: linear-gradient(90deg, rgb(0 0 0 / 0.34), transparent 9%); }
   .done--page { display: none; }
   .done--spread { display: grid; }

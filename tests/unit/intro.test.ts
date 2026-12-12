@@ -1,15 +1,50 @@
 import { describe, it, expect } from 'vitest'
-import { shouldPlayIntro, groupGlyphs } from '../../app/utils/intro'
+import { INTRO_KEY, INTRO_SCRIPT, groupGlyphs } from '../../app/utils/intro'
 
-describe('shouldPlayIntro', () => {
-  it('plays on the first visit of the session', () => {
-    expect(shouldPlayIntro(null, false)).toBe(true)
+/** Runs the inline head script against a fake page and returns what it did. */
+function visit(path: string, { seen = null as string | null, reduced = false, blocked = false } = {}) {
+  const classes = new Set<string>()
+  const html = { classList: { add: (c: string) => classes.add(c), remove: (c: string) => classes.delete(c) }, dataset: {} as Record<string, string> }
+  const store = new Map<string, string>(seen === null ? [] : [[INTRO_KEY, seen]])
+  let failsafe: { fn: () => void; ms: number } | null = null
+  const session = {
+    getItem: (k: string) => { if (blocked) throw new Error('blocked'); return store.get(k) ?? null },
+    setItem: (k: string, v: string) => { if (blocked) throw new Error('blocked'); store.set(k, v) },
+  }
+  new Function('document', 'location', 'matchMedia', 'sessionStorage', 'setTimeout', INTRO_SCRIPT)(
+    { documentElement: html }, { pathname: path }, () => ({ matches: reduced }), session,
+    (fn: () => void, ms: number) => { failsafe = { fn, ms } },
+  )
+  return { playing: () => classes.has('has-intro'), html, stored: store.get(INTRO_KEY), failsafe: failsafe as { fn: () => void; ms: number } | null }
+}
+
+describe('INTRO_SCRIPT', () => {
+  it.each(['/', '/articulos/leonardo-vaca'])('plays on the first visit to %s and remembers it', (path) => {
+    const v = visit(path)
+    expect(v.playing()).toBe(true)
+    expect(v.stored).toBe('1')
   })
-  it('does not play again in the same session', () => {
-    expect(shouldPlayIntro('1', false)).toBe(false)
+  it('stays away from other pages, without using up the visit', () => {
+    const v = visit('/otra')
+    expect(v.playing()).toBe(false)
+    expect(v.stored).toBeUndefined()
   })
-  it('never plays with reduced motion', () => {
-    expect(shouldPlayIntro(null, true)).toBe(false)
+  it('does not play twice in a session, with reduced motion or with storage blocked', () => {
+    expect(visit('/', { seen: '1' }).playing()).toBe(false)
+    expect(visit('/', { reduced: true }).playing()).toBe(false)
+    expect(visit('/', { blocked: true }).playing()).toBe(false)
+  })
+  it('gets out of the way when the app never starts', () => {
+    const v = visit('/')
+    expect(v.failsafe?.ms).toBe(7000)
+    v.failsafe!.fn()
+    expect(v.playing()).toBe(false)
+  })
+  it('is left alone once the app has taken over', () => {
+    const v = visit('/')
+    v.html.dataset.intro = 'on'
+    v.failsafe!.fn()
+    expect(v.playing()).toBe(true)
   })
 })
 

@@ -17,7 +17,7 @@ export function useHeadlineMotion(hero: Ref<HTMLElement | null>, title: Ref<HTML
     const intro = useIntro()
     const entrance = useEntrance()
     const waiting = intro.active() || entrance.active()
-    const revealed = intro.active() ? intro.done : entrance.done()
+    const revealed = intro.active() ? intro.done.then(() => entrance.done()) : entrance.done()
 
     ctx = gsap.context(() => {
       const wide = title.value!.querySelectorAll<HTMLElement>('.line--wide')

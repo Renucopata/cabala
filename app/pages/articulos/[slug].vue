@@ -10,7 +10,8 @@ const slug = computed(() => String(route.params.slug))
 const { data: article, error } = await useArticle(slug)
 
 if (error.value || !article.value) {
-  throw createError({ statusCode: 404, message: 'Artículo no encontrado', fatal: true })
+  // Anything but a real 404 is a failed load (a dropped connection, usually), and worth retrying.
+  throw createError({ statusCode: error.value?.statusCode === 404 ? 404 : 503, message: 'No se pudo cargar el artículo', fatal: true })
 }
 
 const { data: issueArticles } = await useIssueArticles(computed(() => article.value?.issue?.number ?? 0))
@@ -28,7 +29,7 @@ onMounted(() => {
   albumPage.value = Math.floor(i / PER_PAGE)
 })
 
-const $img = useImage()
+const photoUrl = usePhotoUrl()
 const { siteUrl } = useRuntimeConfig().public
 
 useSeoMeta({
@@ -36,7 +37,7 @@ useSeoMeta({
   description: () => article.value!.dek,
   ogTitle: () => article.value!.title,
   ogDescription: () => article.value!.dek,
-  ogImage: () => absoluteUrl($img(article.value!.hero.url, { width: 1280, format: 'jpeg' }), siteUrl),
+  ogImage: () => absoluteUrl(photoUrl(article.value!.hero.url, 1280, 'jpeg'), siteUrl),
   ogType: 'article',
   twitterCard: 'summary_large_image',
 })
@@ -44,6 +45,7 @@ useSeoMeta({
 
 <template>
   <article v-if="article" ref="root" :key="article.slug" :data-accent="article.layout.accent" class="article">
+    <ArticleIntro :slug="article.slug" :articles="issueArticles ?? []" :issue="article.issue?.number ?? 0" :placed="placed" />
     <SiteHeader :issue="article.issue?.number" />
     <ArticleHero :article="article" data-fade-on-leave />
     <ArticleBody :article="article" data-fade-on-leave />
