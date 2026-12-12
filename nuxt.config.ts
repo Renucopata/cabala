@@ -28,6 +28,8 @@ export default defineNuxtConfig({
     serverAssets: [
       { baseName: 'fixtures', dir: fileURLToPath(new URL('./content/fixtures', import.meta.url)) },
       { baseName: 'issues', dir: fileURLToPath(new URL('./content/issues', import.meta.url)) },
+      { baseName: 'ads', dir: fileURLToPath(new URL('./content/ads', import.meta.url)) },
+      { baseName: 'sponsors', dir: fileURLToPath(new URL('./content/sponsors', import.meta.url)) },
     ],
   },
 })

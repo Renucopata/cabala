@@ -1,0 +1,21 @@
+{
+  "id": "rayo-botin",
+  "sponsor": "rayo",
+  "template": "colors",
+  "isExample": true,
+  "placements": ["album-board", "article-inline", "article-board"],
+  "board": "Arma tu botín y sal a la cancha",
+  "title": "Arma tu botín",
+  "text": "Elige un color y mira cómo patea.",
+  "cta": { "label": "Ver los botines" },
+  "colors": {
+    "hint": "Elige un color",
+    "swatches": [
+      { "name": "Rojo", "value": "#e3262e" },
+      { "name": "Verde", "value": "#0a8f4f" },
+      { "name": "Blanco", "value": "#ffffff" },
+      { "name": "Violeta", "value": "#6a2be2" },
+      { "name": "Celeste", "value": "#19b5f1" }
+    ]
+  }
+}

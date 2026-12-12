@@ -1,0 +1,16 @@
+{
+  "id": "bnb-penal",
+  "sponsor": "bnb",
+  "template": "penalty",
+  "isExample": true,
+  "placements": ["album-board", "album-sticker", "article-inline", "article-board"],
+  "board": "El penal de tu vida: patea y abre tu cuenta",
+  "title": "El penal de tu vida",
+  "text": "Tres penales. Llena la alcancía a goles.",
+  "cta": { "label": "Abrir mi cuenta", "url": "https://www.bnb.com.bo" },
+  "penalty": {
+    "win": "Tu mejor jugada: abre tu cuenta",
+    "lose": "El arquero ganó esta. Tu mejor jugada: abre tu cuenta",
+    "cardText": "Ahorro titular"
+  }
+}

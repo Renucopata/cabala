@@ -1,0 +1,12 @@
+{
+  "id": "altura-hielo",
+  "sponsor": "altura",
+  "template": "scratch",
+  "isExample": true,
+  "placements": ["album-board", "article-inline", "article-board"],
+  "board": "Ráscale el hielo a tu lata",
+  "title": "Ráscale el hielo",
+  "text": "Está tan fría que no se ve. Frota la lata con el dedo.",
+  "cta": { "label": "Conocer Altura" },
+  "scratch": { "hint": "Frota aquí", "reveal": "Fría como noche en El Alto" }
+}

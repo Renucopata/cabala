@@ -26,5 +26,7 @@ export async function getIssue(id: string): Promise<Issue | null> {
   }
   if (!Number.isInteger(number)) return null
   const meta = await issues().getItem<Omit<Issue, 'articles'>>(`${number}.json`)
-  return meta ? { ...meta, articles: await listArticles(number) } : null
+  if (!meta) return null
+  const { title, date, accent } = meta
+  return { number, title, date, accent, articles: await listArticles(number) }
 }

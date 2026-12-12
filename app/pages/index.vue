@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+import type { Ad, AdPlacement } from '#shared/types/ads'
 import type { ArticleSummary } from '#shared/types/content'
+import { adsFor } from '~/utils/ads'
 import { paginate, PER_PAGE, placedKey, spreadOf } from '~/utils/album'
+import { trackAd } from '~/utils/track-ad'
 
 const { data: issue, error } = await useIssue('latest')
 if (error.value || !issue.value) throw createError({ statusCode: error.value?.statusCode === 404 ? 404 : 503, message: 'No se pudo cargar el álbum', fatal: true })
@@ -9,6 +12,14 @@ if (error.value || !issue.value) throw createError({ statusCode: error.value?.st
 const articles = issue.value.articles
 const pages = paginate(articles)
 const { placed, place, clear } = usePlacedStickers(issue.value.number, articles.map((a) => a.slug))
+
+const { data: ads } = await useIssueAds(issue.value.number)
+const boardAds = adsFor(ads.value, 'album-board')
+/** The golden ticket. Kept apart from the articles, so it never counts towards a full page. */
+const goldAd = adsFor(ads.value, 'album-sticker')[0]
+const gold = usePlacedStickers(`${issue.value.number}:dorada`, goldAd ? [goldAd.id] : [])
+const goldPlaced = computed(() => gold.placed.value.length > 0)
+const sheet = ref<{ ad: Ad; placement: AdPlacement } | null>(null)
 
 const root = ref<HTMLElement | null>(null)
 const book = ref<HTMLElement | null>(null)
@@ -27,6 +38,12 @@ const tray = computed(() =>
 )
 const pageDone = computed(() => !tray.value.some((it) => it.onPage))
 const spreadDone = computed(() => !tray.value.some((it) => it.onSpread))
+// Once a page is complete its "read again" note takes the tray, so the ticket steps aside.
+const ticket = computed(() =>
+  goldAd && !goldPlaced.value
+    ? { ad: goldAd, onPage: page.value === 0 && !pageDone.value, onSpread: spreadOf(page.value) === 0 && !spreadDone.value }
+    : null,
+)
 const hint = computed(() => {
   if (!placed.value.length) return 'Arrastra la figurita a su lugar'
   if (pages.length < 2) return ''
@@ -48,15 +65,36 @@ const { dragging, onPointerDown, onClick } = useStickerDrag({
   root,
   book,
   async onLand(slug) {
+    if (slug === goldAd?.id) return void stickGold()
     const article = articles.find((a) => a.slug === slug)!
     place(slug)
     await nextTick()
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void enter(article)
-    // The page gives a little under the thumb, then we go in.
-    gsap.fromTo(book.value, { scale: 0.988 }, { scale: 1, duration: 0.3, ease: 'back.out(3)' })
+    press()
     setTimeout(() => void enter(article), 380)
   },
 })
+
+/** The page gives a little under the thumb. */
+const press = () => gsap.fromTo(book.value, { scale: 0.988 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', clearProps: 'transform' })
+
+function openGold() {
+  trackAd(goldAd!.id, 'album-sticker', 'open')
+  sheet.value = { ad: goldAd!, placement: 'album-sticker' }
+}
+async function stickGold() {
+  gold.place(goldAd!.id)
+  await nextTick()
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return openGold()
+  press()
+  setTimeout(() => { if (!left) openGold() }, 380)
+}
+/** Its space: opens the ad, or points at the loose ticket. */
+function tapGold() {
+  if (goldPlaced.value) openGold()
+  else if (wide.value ? ticket.value?.onSpread : ticket.value?.onPage) void nudge(goldAd!.id)
+  else void stickGold()
+}
 
 function open(e: MouseEvent, article: ArticleSummary) {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -85,12 +123,13 @@ function celebrate() {
 }
 function startAgain() {
   clear()
+  gold.clear()
   page.value = 0
   try { localStorage.removeItem(partyKey) } catch { /* private mode */ }
 }
 
 const onKey = (e: KeyboardEvent) => {
-  if (intro.active()) return
+  if (intro.active() || sheet.value) return
   if (e.key === 'ArrowRight') void turn(1)
   else if (e.key === 'ArrowLeft') void turn(-1)
 }
@@ -153,6 +192,8 @@ useSeoMeta({
           :issue="issue.number"
           :placed="placed"
           :dragging="dragging"
+          :gold="i === 0 && goldAd ? { ad: goldAd, placed: goldPlaced } : null"
+          @gold="tapGold"
           @open="open"
           @nudge="nudge"
         />
@@ -170,8 +211,12 @@ useSeoMeta({
         <AlbumCover v-if="playing" class="extra" :issue="issue.number" aria-hidden="true" />
       </div>
     </div>
+    <AdBoard v-if="boardAds.length" class="album__board" :ads="boardAds" placement="album-board" data-chrome @open="(ad) => (sheet = { ad, placement: 'album-board' })" />
     <AlbumTray
       data-chrome
+      :ticket="ticket"
+      @grab-ticket="(e) => onPointerDown(e, goldAd!.id)"
+      @tap-ticket="(e) => onClick(e, goldAd!.id)"
       :items="tray"
       :dragging="dragging"
       :nudged="nudged"
@@ -193,17 +238,18 @@ useSeoMeta({
         <button v-else-if="articles.length" type="button" @click="startAgain">Despegar todas</button>
       </div>
     </AlbumTray>
+    <AdSheet :ad="sheet?.ad ?? null" :placement="sheet?.placement ?? 'album-board'" @close="sheet = null" />
     <AlbumCelebration v-if="party" @end="party = false" />
   </main>
 </template>
 
 <style scoped>
 .album {
-  --tray-h: clamp(148px, 25svh, 236px);
+  --tray-h: clamp(140px, 23svh, 226px);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) var(--tray-h);
+  grid-template-rows: minmax(0, 1fr) auto var(--tray-h);
   height: 100svh;
   min-height: 480px;
   overflow: hidden;
@@ -218,7 +264,7 @@ useSeoMeta({
   display: grid;
   place-items: center;
   min-height: 0;
-  margin: clamp(58px, 10vw, 76px) clamp(12px, 3vw, 40px) 0;
+  margin: clamp(56px, 10vw, 76px) clamp(12px, 3vw, 40px) clamp(8px, 1.6svh, 18px);
 }
 .book {
   position: relative;
@@ -226,7 +272,7 @@ useSeoMeta({
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   width: min(100cqw, 100cqh * 0.82);
-  height: min(100cqh, 140cqw);
+  height: min(100cqh, 152cqw);
   perspective: 1800px;
   box-shadow: 0 22px 44px rgb(0 0 0 / 0.7);
   touch-action: pan-y pinch-zoom; /* sideways swipes turn the page */
@@ -248,6 +294,9 @@ html.has-intro .leaf--wide-only { visibility: hidden; }
 .flap__back { transform: rotateY(180deg); }
 /* The pages under the cover, seen edge on. */
 .block { border-radius: 3px; box-shadow: 1px 1px #deded6, 2px 2px #8f8f88, 3px 3px #deded6, 4px 4px #8f8f88, 5px 5px #deded6, 6px 6px #8f8f88, 7px 7px #deded6, 8px 8px #6e6e68; }
+
+.album__board { z-index: 3; }
+.album > .tray { grid-row: 3; } /* also when the issue has no ads */
 
 .done { position: absolute; inset: 34px 16px auto; display: none; justify-items: center; gap: 12px; text-align: center; }
 .done--page { display: grid; }

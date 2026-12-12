@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Ad } from '#shared/types/ads'
 import type { ArticleSummary } from '#shared/types/content'
 import { PER_PAGE } from '~/utils/album'
 
@@ -8,8 +9,10 @@ const props = defineProps<{
   issue: number
   placed: string[]
   dragging: string | null
+  /** The sponsor's golden space, if this page has one. */
+  gold?: { ad: Ad; placed: boolean } | null
 }>()
-const emit = defineEmits<{ open: [MouseEvent, ArticleSummary]; nudge: [string] }>()
+const emit = defineEmits<{ open: [MouseEvent, ArticleSummary]; nudge: [string]; gold: [] }>()
 
 const first = computed(() => props.index * PER_PAGE + 1)
 const stuck = computed(() => props.articles.filter((a) => props.placed.includes(a.slug)).length)
@@ -22,7 +25,7 @@ const stuck = computed(() => props.articles.filter((a) => props.placed.includes(
       <span>Edición {{ issue }}</span>
       <span>{{ stuck }} de {{ articles.length }}</span>
     </header>
-    <ol class="page__slots">
+    <ol class="page__slots" :class="{ 'page__slots--gold': gold }">
       <AlbumSlot
         v-for="(a, i) in articles"
         :key="a.slug"
@@ -33,6 +36,13 @@ const stuck = computed(() => props.articles.filter((a) => props.placed.includes(
         @open="emit('open', $event, a)"
         @nudge="emit('nudge', a.slug)"
       />
+      <li v-if="gold" class="gold" :class="{ 'gold--target': dragging === gold.ad.id }" :data-slot="gold.ad.id" style="--tilt: -1deg">
+        <button type="button" class="gold__btn" @click="emit('gold')">
+          <span class="visually-hidden">Publicidad de {{ gold.ad.sponsor.name }}: {{ gold.ad.title }}</span>
+          <AdTicket v-if="gold.placed" :ad="gold.ad" class="gold__ticket" aria-hidden="true" />
+          <span v-else class="gold__empty" aria-hidden="true">Entrada dorada</span>
+        </button>
+      </li>
     </ol>
   </section>
 </template>
@@ -75,4 +85,22 @@ const stuck = computed(() => props.articles.filter((a) => props.placed.includes(
   margin: 0;
   padding: 0 0 4px;
 }
+/* With a sponsor, its golden ticket lies between the two rows. */
+.page__slots--gold { --gap: clamp(8px, 2vw, 13px); --slot: min((100cqw - 3 * var(--gap)) / 2, (100cqh - var(--head) - 3.9 * var(--gap)) / 3.122); }
+.gold { grid-area: 2 / 1 / 3 / -1; container-type: inline-size; aspect-ratio: 4.4; list-style: none; }
+.gold__btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gold__btn:focus-visible { outline-color: var(--c-red); }
+.gold__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: max(2px, 0.9cqw) dotted #8a5f00;
+  border-radius: 1.4cqw;
+  background: #ffe9a3;
+  font: 800 6.4cqw / 1 var(--font-display);
+  font-stretch: 110%;
+  transition: scale 0.25s var(--ease-flag), background 0.2s;
+}
+.gold--target .gold__empty { background: #ffd23f; scale: 1.03; }
+.gold__ticket { rotate: var(--tilt); filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)); }
 </style>

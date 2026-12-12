@@ -25,7 +25,7 @@ export function stepPage(page: number, dir: 1 | -1, pages: number, spread: boole
   return Math.max(0, target * 2 - 1)
 }
 
-export const placedKey = (issue: number) => `cabala:album:${issue}`
+export const placedKey = (issue: number | string) => `cabala:album:${issue}`
 
 /** Reads the stored sticker list, ignoring anything broken or no longer in the issue. */
 export function parsePlaced(raw: string | null, valid: string[]): string[] {

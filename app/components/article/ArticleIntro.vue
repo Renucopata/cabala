@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+import type { Ad } from '#shared/types/ads'
 import type { ArticleSummary } from '#shared/types/content'
 import { PER_PAGE } from '~/utils/album'
 
@@ -9,7 +10,7 @@ import { PER_PAGE } from '~/utils/album'
  * lands in its space, and the view goes through it into the hero photo. The
  * article is complete underneath all along.
  */
-const props = defineProps<{ slug: string; articles: ArticleSummary[]; issue: number; placed: string[] }>()
+const props = defineProps<{ slug: string; articles: ArticleSummary[]; issue: number; placed: string[]; gold?: { ad: Ad; placed: boolean } | null }>()
 
 /** Longest wait for the sticker's photo before it drops anyway. */
 const PHOTO_WAIT = 700
@@ -95,7 +96,7 @@ onBeforeUnmount(() => {
 <template>
   <div v-if="playing" ref="root" class="quick" aria-hidden="true" @pointerdown="skip">
     <div ref="book" class="quick__book" inert>
-      <AlbumPage class="quick__page" :articles="items" :index="pageIndex" :issue="issue" :placed="stuck" :dragging="slug" />
+      <AlbumPage class="quick__page" :articles="items" :index="pageIndex" :issue="issue" :placed="stuck" :dragging="slug" :gold="pageIndex === 0 ? gold : null" />
       <AlbumCover class="quick__cover" :issue="issue" />
     </div>
   </div>

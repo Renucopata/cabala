@@ -4,7 +4,7 @@ import { parsePlaced, placedKey } from '~/utils/album'
  * Which stickers the reader has already stuck in an issue's album. Remembered on
  * the device; if storage is blocked it just lasts for the visit.
  */
-export function usePlacedStickers(issue: number, slugs: string[]) {
+export function usePlacedStickers(issue: number | string, slugs: string[]) {
   const placed = useState<string[]>(placedKey(issue), () => [])
 
   const save = () => {
