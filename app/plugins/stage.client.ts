@@ -14,6 +14,9 @@ export default defineNuxtPlugin(() => {
   const { stage, quality } = useStage()
 
   onNuxtReady(async () => {
+    // The editors' panel is a plain form: no flags, no smooth scroll. It leaves to the site by full page loads.
+    if (location.pathname.startsWith('/panel')) return
+
     // The GPU check and Three.js are heavy: during the first-visit intro they would make it skip.
     const intro = useIntro()
     if (intro.active()) {

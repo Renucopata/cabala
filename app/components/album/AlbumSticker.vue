@@ -21,7 +21,9 @@ const chars = computed(() => {
   <span class="sticker" :data-accent="article.layout.accent">
     <span class="sticker__card">
       <span class="sticker__photo">
-        <NuxtImg :src="image.url" alt="" width="320" height="427" densities="x1 x2" format="webp" draggable="false" :style="cropStyle(article.sticker?.crop)" />
+        <!-- A photo just chosen in the panel is still on the editor's device. -->
+        <img v-if="/^(blob|data):/.test(image.url)" :src="image.url" alt="" draggable="false" :style="cropStyle(article.sticker?.crop)">
+        <NuxtImg v-else :src="image.url" alt="" width="320" height="427" densities="x1 x2" format="webp" draggable="false" :style="cropStyle(article.sticker?.crop)" />
       </span>
       <span class="sticker__plate">
         <span class="sticker__num">{{ number }}</span>
