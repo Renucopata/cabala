@@ -40,7 +40,9 @@ const blockContentType = Schema.compile({
   }],
 }).get('doc').fields.find((f: { name: string }) => f.name === 'body').type
 
-const parseHtml = (html: string) => new JSDOM(html).window.document
+// One parser for everything: a JSDOM window per paragraph runs out of memory on the full archive.
+const parser = new (new JSDOM('').window.DOMParser)()
+const parseHtml = (html: string) => parser.parseFromString(html, 'text/html')
 const plain = (html: string) => he.decode(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim()
 
 const AUTHOR_RE = /^AUTOR:\s*(.+?)(?:\s+[–-]\s+(.+))?$/i

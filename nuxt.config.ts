@@ -18,7 +18,12 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     // Used for link previews. Change with NUXT_PUBLIC_SITE_URL when the real domain is connected.
-    public: { siteUrl: 'https://cabala-demo.vercel.app' },
+    public: {
+      siteUrl: 'https://cabala-demo.vercel.app',
+      // The shop's WhatsApp, digits only with country code. NUXT_PUBLIC_WHATSAPP overrides it.
+      // Empty: WhatsApp opens and asks who to send the order to.
+      whatsapp: '59177289399',
+    },
   },
   routeRules: {
     // Demo only: keeps search engines away. REMOVE AT LAUNCH, or the real site will not be indexed.
@@ -29,6 +34,8 @@ export default defineNuxtConfig({
       { baseName: 'fixtures', dir: fileURLToPath(new URL('./content/fixtures', import.meta.url)) },
       { baseName: 'issues', dir: fileURLToPath(new URL('./content/issues', import.meta.url)) },
       { baseName: 'ads', dir: fileURLToPath(new URL('./content/ads', import.meta.url)) },
+      { baseName: 'editions', dir: fileURLToPath(new URL('./content/editions', import.meta.url)) },
+      { baseName: 'shop', dir: fileURLToPath(new URL('./content/shop', import.meta.url)) },
       { baseName: 'sponsors', dir: fileURLToPath(new URL('./content/sponsors', import.meta.url)) },
     ],
   },

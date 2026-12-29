@@ -1,0 +1,8 @@
+[
+  { "id": "polera-tribuna", "name": "Polera Tribuna", "description": "Algodón negro, con la bandera de la hinchada en el pecho.", "price": 120, "option": { "label": "Talla", "values": ["S", "M", "L", "XL"] }, "art": "shirt" },
+  { "id": "bufanda-cabala", "name": "Bufanda Cábala", "description": "Tejida a dos caras, para el frío de la altura.", "price": 90, "art": "scarf" },
+  { "id": "gorra-pelota", "name": "Gorra Pelota", "description": "La pelota de Cábala bordada al frente. Ajustable.", "price": 80, "option": { "label": "Color", "values": ["Negro", "Verde", "Rojo"] }, "art": "cap" },
+  { "id": "taza-previa", "name": "Taza de la previa", "description": "Cerámica de 330 ml, para el café antes del partido.", "price": 50, "art": "mug" },
+  { "id": "afiche-100", "name": "Afiche de la edición 100", "description": "La portada del aniversario, en papel grueso de 50 × 70 cm.", "price": 60, "art": "poster" },
+  { "id": "sobre-figuritas", "name": "Sobre de figuritas", "description": "Cinco figuritas impresas de las portadas de la revista.", "price": 15, "art": "pack" }
+]
